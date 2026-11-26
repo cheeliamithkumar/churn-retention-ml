@@ -1,0 +1,550 @@
+{
+ "model_name": "logistic_regression",
+ "threshold": 0.22,
+ "economics": {
+  "offer_cost": 50.0,
+  "offer_success_rate": 0.3,
+  "clv_months": 12
+ },
+ "folds": [
+  {
+   "intercept": -1.6048766226206908,
+   "numeric": {
+    "tenure": -0.02118096,
+    "MonthlyCharges": -0.0004299,
+    "TotalCharges": 1.487e-05,
+    "SeniorCitizen": 0.14878918,
+    "Partner": 0.0145755,
+    "Dependents": -0.23228297,
+    "PhoneService": -0.24689736,
+    "PaperlessBilling": 0.40871027,
+    "n_addon_services": 0.01704312,
+    "avg_monthly_spend": -0.0003436,
+    "charge_drift": -0.00777017,
+    "is_new_customer": 0.88283455,
+    "auto_payment": -0.15422837,
+    "has_fiber_no_support": -0.17435268
+   },
+   "categorical": {
+    "gender": {
+     "Female": 0.0,
+     "Male": 0.0649348992539642
+    },
+    "MultipleLines": {
+     "No": -0.18822548889702703,
+     "No phone service": 0.02276717018198819,
+     "Yes": 0.17352639370125025
+    },
+    "InternetService": {
+     "DSL": -0.45381813582354713,
+     "Fiber optic": 0.5695924963842766,
+     "No": -0.10770628557452804
+    },
+    "OnlineSecurity": {
+     "No": 0.2301300669467227,
+     "No internet service": -0.10770628557452804,
+     "Yes": -0.11435570638599396
+    },
+    "OnlineBackup": {
+     "No": 0.1752545816635859,
+     "No internet service": -0.10770628557452804,
+     "Yes": -0.05948022110284317
+    },
+    "DeviceProtection": {
+     "No": 0.10732291215944387,
+     "No internet service": -0.10770628557452804,
+     "Yes": 0.008451448401290185
+    },
+    "TechSupport": {
+     "No": 0.31111646989108643,
+     "No internet service": -0.10770628557452804,
+     "Yes": -0.19534210933036258
+    },
+    "StreamingTV": {
+     "No": -0.09426754677505864,
+     "No internet service": -0.10770628557452804,
+     "Yes": 0.21004190733578337
+    },
+    "StreamingMovies": {
+     "No": -0.11016002256383237,
+     "No internet service": -0.10770628557452804,
+     "Yes": 0.2259343831245503
+    },
+    "Contract": {
+     "Month-to-month": 0.7449924538041096,
+     "One year": 0.0032885745113348836,
+     "Two year": -0.7402129533292555
+    },
+    "PaymentMethod": {
+     "Bank transfer (automatic)": -0.007829691874977368,
+     "Credit card (automatic)": -0.02657265447860797,
+     "Electronic check": 0.2048725343407054,
+     "Mailed check": -0.1624021130008938
+    }
+   },
+   "cal_a": -0.9202752724941473,
+   "cal_b": 0.033081612060905846
+  },
+  {
+   "intercept": -1.1651187033352364,
+   "numeric": {
+    "tenure": -0.02873952,
+    "MonthlyCharges": 6.493e-05,
+    "TotalCharges": 2.619e-05,
+    "SeniorCitizen": 0.12115375,
+    "Partner": 0.07105338,
+    "Dependents": -0.21963905,
+    "PhoneService": -0.23127022,
+    "PaperlessBilling": 0.3559804,
+    "n_addon_services": 0.02560371,
+    "avg_monthly_spend": 0.0003091,
+    "charge_drift": -0.02138555,
+    "is_new_customer": 0.67341726,
+    "auto_payment": -0.22039915,
+    "has_fiber_no_support": -0.14472242
+   },
+   "categorical": {
+    "gender": {
+     "Female": 0.0,
+     "Male": -0.021915241333524852
+    },
+    "MultipleLines": {
+     "No": -0.23774824378013057,
+     "No phone service": 0.01525538022586259,
+     "Yes": 0.1665314173534742
+    },
+    "InternetService": {
+     "DSL": -0.5145907577092156,
+     "Fiber optic": 0.5870481745540207,
+     "No": -0.12841886304562727
+    },
+    "OnlineSecurity": {
+     "No": 0.26350360694766833,
+     "No internet service": -0.12841886304562727,
+     "Yes": -0.1910461901029023
+    },
+    "OnlineBackup": {
+     "No": 0.11234678036603307,
+     "No internet service": -0.12841886304562727,
+     "Yes": -0.039889363521228904
+    },
+    "DeviceProtection": {
+     "No": 0.032905580949975644,
+     "No internet service": -0.12841886304562727,
+     "Yes": 0.0395518358948314
+    },
+    "TechSupport": {
+     "No": 0.24176210077755336,
+     "No internet service": -0.12841886304562727,
+     "Yes": -0.16930468393274273
+    },
+    "StreamingTV": {
+     "No": -0.03988902264917696,
+     "No internet service": -0.12841886304562727,
+     "Yes": 0.11234643949397598
+    },
+    "StreamingMovies": {
+     "No": -0.14829794380242106,
+     "No internet service": -0.12841886304562727,
+     "Yes": 0.22075536064725124
+    },
+    "Contract": {
+     "Month-to-month": 0.6704570879972558,
+     "One year": 0.023051425197127867,
+     "Two year": -0.7494699593952163
+    },
+    "PaymentMethod": {
+     "Bank transfer (automatic)": 0.001711271129881591,
+     "Credit card (automatic)": -0.08032518847498087,
+     "Electronic check": 0.15094112390199801,
+     "Mailed check": -0.12828865275771398
+    }
+   },
+   "cal_a": -0.8725944486133218,
+   "cal_b": 0.06771792794937687
+  },
+  {
+   "intercept": -1.1560876269332117,
+   "numeric": {
+    "tenure": -0.02967755,
+    "MonthlyCharges": -0.00340252,
+    "TotalCharges": 7.389e-05,
+    "SeniorCitizen": 0.13916446,
+    "Partner": 0.08351891,
+    "Dependents": -0.24215247,
+    "PhoneService": -0.1563901,
+    "PaperlessBilling": 0.45007786,
+    "n_addon_services": 0.06434889,
+    "avg_monthly_spend": -0.00330449,
+    "charge_drift": -0.0048089,
+    "is_new_customer": 0.69756162,
+    "auto_payment": -0.18951514,
+    "has_fiber_no_support": -0.0287642
+   },
+   "categorical": {
+    "gender": {
+     "Female": 0.0,
+     "Male": -0.008041656815089619
+    },
+    "MultipleLines": {
+     "No": -0.17465695372239404,
+     "No phone service": 0.010462188710993955,
+     "Yes": 0.12800637422211944
+    },
+    "InternetService": {
+     "DSL": -0.4780747957734498,
+     "Fiber optic": 0.5864302180291721,
+     "No": -0.14454381304498953
+    },
+    "OnlineSecurity": {
+     "No": 0.2310113428747525,
+     "No internet service": -0.14454381304498953,
+     "Yes": -0.12265592061903201
+    },
+    "OnlineBackup": {
+     "No": 0.13223586725738745,
+     "No internet service": -0.14454381304498953,
+     "Yes": -0.023880445001673776
+    },
+    "DeviceProtection": {
+     "No": 0.03679242291971058,
+     "No internet service": -0.14454381304498953,
+     "Yes": 0.07156299933602234
+    },
+    "TechSupport": {
+     "No": 0.2477622946901676,
+     "No internet service": -0.14454381304498953,
+     "Yes": -0.13940687243445227
+    },
+    "StreamingTV": {
+     "No": -0.08793973958465603,
+     "No internet service": -0.14454381304498953,
+     "Yes": 0.1962951618403648
+    },
+    "StreamingMovies": {
+     "No": -0.05624650129822437,
+     "No internet service": -0.14454381304498953,
+     "Yes": 0.16460192355393363
+    },
+    "Contract": {
+     "Month-to-month": 0.7340129455022076,
+     "One year": 0.036666327111234354,
+     "Two year": -0.8068676634026997
+    },
+    "PaymentMethod": {
+     "Bank transfer (automatic)": -0.019005957489036364,
+     "Credit card (automatic)": -0.043333692994155064,
+     "Electronic check": 0.19363252747558066,
+     "Mailed check": -0.16748126778167027
+    }
+   },
+   "cal_a": -0.9566439949720709,
+   "cal_b": 0.041207815198561544
+  },
+  {
+   "intercept": -1.5266318035224455,
+   "numeric": {
+    "tenure": -0.02035347,
+    "MonthlyCharges": -0.00061517,
+    "TotalCharges": -1.097e-05,
+    "SeniorCitizen": 0.18331169,
+    "Partner": 0.08323509,
+    "Dependents": -0.24568694,
+    "PhoneService": -0.29707262,
+    "PaperlessBilling": 0.4254745,
+    "n_addon_services": 0.03842538,
+    "avg_monthly_spend": -0.0003741,
+    "charge_drift": -0.0256232,
+    "is_new_customer": 0.88288747,
+    "auto_payment": -0.12726506,
+    "has_fiber_no_support": -0.12371325
+   },
+   "categorical": {
+    "gender": {
+     "Female": 0.0,
+     "Male": 0.007455058358798813
+    },
+    "MultipleLines": {
+     "No": -0.17076638734207414,
+     "No phone service": 0.026910909427529123,
+     "Yes": 0.15313279486563403
+    },
+    "InternetService": {
+     "DSL": -0.46630784166337647,
+     "Fiber optic": 0.5810405369646994,
+     "No": -0.10545537835022371
+    },
+    "OnlineSecurity": {
+     "No": 0.2609381504397071,
+     "No internet service": -0.10545537835022371,
+     "Yes": -0.14620545513839722
+    },
+    "OnlineBackup": {
+     "No": 0.1388366083262767,
+     "No internet service": -0.10545537835022371,
+     "Yes": -0.024103913024930056
+    },
+    "DeviceProtection": {
+     "No": 0.07671120879395761,
+     "No internet service": -0.10545537835022371,
+     "Yes": 0.03802148650736419
+    },
+    "TechSupport": {
+     "No": 0.22673443917820343,
+     "No internet service": -0.10545537835022371,
+     "Yes": -0.11200174387688289
+    },
+    "StreamingTV": {
+     "No": -0.12281042933087595,
+     "No internet service": -0.10545537835022371,
+     "Yes": 0.2375431246321995
+    },
+    "StreamingMovies": {
+     "No": -0.0440112193559108,
+     "No internet service": -0.10545537835022371,
+     "Yes": 0.15874391465721324
+    },
+    "Contract": {
+     "Month-to-month": 0.733845586920445,
+     "One year": -0.004168408610132637,
+     "Two year": -0.7203998613592244
+    },
+    "PaymentMethod": {
+     "Bank transfer (automatic)": 0.015114384686374802,
+     "Credit card (automatic)": -0.04239169503995358,
+     "Electronic check": 0.16948296801392537,
+     "Mailed check": -0.1329283407092417
+    }
+   },
+   "cal_a": -1.0600764778890683,
+   "cal_b": 0.05183595140457386
+  },
+  {
+   "intercept": -1.0867754577494713,
+   "numeric": {
+    "tenure": -0.02491134,
+    "MonthlyCharges": -0.0041975,
+    "TotalCharges": 9.17e-06,
+    "SeniorCitizen": 0.1911593,
+    "Partner": -0.05589372,
+    "Dependents": -0.11935455,
+    "PhoneService": -0.1106518,
+    "PaperlessBilling": 0.31258722,
+    "n_addon_services": 0.05086405,
+    "avg_monthly_spend": -0.00407331,
+    "charge_drift": -0.00735402,
+    "is_new_customer": 0.6367843,
+    "auto_payment": -0.15608418,
+    "has_fiber_no_support": -0.23678545
+   },
+   "categorical": {
+    "gender": {
+     "Female": 0.0,
+     "Male": 0.081241506130774
+    },
+    "MultipleLines": {
+     "No": -0.25097519679509855,
+     "No phone service": 0.010533701891728989,
+     "Yes": 0.2461500888484583
+    },
+    "InternetService": {
+     "DSL": -0.5566753091588571,
+     "Fiber optic": 0.7059996990572528,
+     "No": -0.1436157959533038
+    },
+    "OnlineSecurity": {
+     "No": 0.2848148785403561,
+     "No internet service": -0.1436157959533038,
+     "Yes": -0.1354904886419759
+    },
+    "OnlineBackup": {
+     "No": 0.16510930053342165,
+     "No internet service": -0.1436157959533038,
+     "Yes": -0.015784910635025476
+    },
+    "DeviceProtection": {
+     "No": 0.06747137539591169,
+     "No internet service": -0.1436157959533038,
+     "Yes": 0.08185301450247795
+    },
+    "TechSupport": {
+     "No": 0.3501664682497025,
+     "No internet service": -0.1436157959533038,
+     "Yes": -0.20084207835130943
+    },
+    "StreamingTV": {
+     "No": -0.07506667082555558,
+     "No internet service": -0.1436157959533038,
+     "Yes": 0.2243910607239415
+    },
+    "StreamingMovies": {
+     "No": -0.0820209609962463,
+     "No internet service": -0.1436157959533038,
+     "Yes": 0.2313453508946357
+    },
+    "Contract": {
+     "Month-to-month": 0.6914400708972372,
+     "One year": -0.007290014776651389,
+     "Two year": -0.678441462175514
+    },
+    "PaymentMethod": {
+     "Bank transfer (automatic)": -0.005263869449497947,
+     "Credit card (automatic)": -0.030588178830659403,
+     "Electronic check": 0.17226851846393548,
+     "Mailed check": -0.13070787623869914
+    }
+   },
+   "cal_a": -1.049895329273849,
+   "cal_b": -0.0998920819035367
+  }
+ ],
+ "explain": {
+  "intercept": -0.9248670386972297,
+  "numeric": {
+   "tenure": -0.02622062,
+   "MonthlyCharges": -0.00699624,
+   "TotalCharges": 3.686e-05,
+   "SeniorCitizen": 0.15451046,
+   "Partner": 0.03984025,
+   "Dependents": -0.21233873,
+   "PhoneService": -0.00453292,
+   "PaperlessBilling": 0.38932183,
+   "n_addon_services": 0.0902244,
+   "avg_monthly_spend": -0.00673339,
+   "charge_drift": -0.01755087,
+   "is_new_customer": 0.74454755,
+   "auto_payment": -0.16886847,
+   "has_fiber_no_support": -0.13124737
+  },
+  "categorical": {
+   "gender": {
+    "Female": 0.0,
+    "Male": 0.027114902295254994
+   },
+   "MultipleLines": {
+    "No": -0.22822828643837806,
+    "No phone service": -0.0027116025429825444,
+    "Yes": 0.19952726355225914
+   },
+   "InternetService": {
+    "DSL": -0.6023329244136337,
+    "Fiber optic": 0.7436121938480222,
+    "No": -0.17269189486347286
+   },
+   "OnlineSecurity": {
+    "No": 0.26935387261992805,
+    "No internet service": -0.17269189486347286,
+    "Yes": -0.1280746031855489
+   },
+   "OnlineBackup": {
+    "No": 0.1598400897564625,
+    "No internet service": -0.17269189486347286,
+    "Yes": -0.018560820322090752
+   },
+   "DeviceProtection": {
+    "No": 0.07779149050244609,
+    "No internet service": -0.17269189486347286,
+    "Yes": 0.06348777893193328
+   },
+   "TechSupport": {
+    "No": 0.2863515139219809,
+    "No internet service": -0.17269189486347286,
+    "Yes": -0.14507224448760692
+   },
+   "StreamingTV": {
+    "No": -0.09317771684632603,
+    "No internet service": -0.17269189486347286,
+    "Yes": 0.23445698628070152
+   },
+   "StreamingMovies": {
+    "No": -0.09812802238232626,
+    "No internet service": -0.17269189486347286,
+    "Yes": 0.23940729181670442
+   },
+   "Contract": {
+    "Month-to-month": 0.7119238124653442,
+    "One year": 0.008303148428082007,
+    "Two year": -0.7516395863225465
+   },
+   "PaymentMethod": {
+    "Bank transfer (automatic)": -0.006622778142920546,
+    "Credit card (automatic)": -0.048603978484591075,
+    "Electronic check": 0.17561055284287755,
+    "Mailed check": -0.1517964216444742
+   }
+  },
+  "numeric_mean": {
+   "tenure": 30.82,
+   "MonthlyCharges": 68.6,
+   "TotalCharges": 2338.6955,
+   "SeniorCitizen": 0.28,
+   "Partner": 0.46,
+   "Dependents": 0.26,
+   "PhoneService": 0.85,
+   "PaperlessBilling": 0.72,
+   "n_addon_services": 2.28,
+   "avg_monthly_spend": 69.06351,
+   "charge_drift": -0.46351,
+   "is_new_customer": 0.19,
+   "auto_payment": 0.42,
+   "has_fiber_no_support": 0.37
+  },
+  "categorical_freq": {
+   "gender": {
+    "Female": 0.53,
+    "Male": 0.47
+   },
+   "MultipleLines": {
+    "Yes": 0.43,
+    "No": 0.42,
+    "No phone service": 0.15
+   },
+   "InternetService": {
+    "Fiber optic": 0.5,
+    "DSL": 0.35,
+    "No": 0.15
+   },
+   "OnlineSecurity": {
+    "No": 0.54,
+    "Yes": 0.31,
+    "No internet service": 0.15
+   },
+   "OnlineBackup": {
+    "No": 0.49,
+    "Yes": 0.36,
+    "No internet service": 0.15
+   },
+   "DeviceProtection": {
+    "Yes": 0.46,
+    "No": 0.39,
+    "No internet service": 0.15
+   },
+   "TechSupport": {
+    "No": 0.54,
+    "Yes": 0.31,
+    "No internet service": 0.15
+   },
+   "StreamingTV": {
+    "No": 0.43,
+    "Yes": 0.42,
+    "No internet service": 0.15
+   },
+   "StreamingMovies": {
+    "No": 0.43,
+    "Yes": 0.42,
+    "No internet service": 0.15
+   },
+   "Contract": {
+    "Month-to-month": 0.58,
+    "One year": 0.24,
+    "Two year": 0.18
+   },
+   "PaymentMethod": {
+    "Electronic check": 0.37,
+    "Bank transfer (automatic)": 0.23,
+    "Mailed check": 0.21,
+    "Credit card (automatic)": 0.19
+   }
+  }
+ }
+}

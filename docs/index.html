@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn Risk Demo</title>
+<meta name="description" content="Live demo: predict a telecom customer's churn risk and decide whether a retention offer is worth sending.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --border: #e4e4e1;
+    --text: #191919;
+    --text-2: #666666;
+    --accent: #257de0;
+    --up: #ec4647;      /* raises risk (diverging warm pole) */
+    --down: #257de0;    /* lowers risk (diverging cool pole) */
+    --track: #efefef;
+    --good: #0a7d24; --warn: #b26b00; --bad: #c62f30;
+    --chip: #f1f1ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #121212; --surface: #1c1c1c; --border: #2e2e2e;
+      --text: #efefef; --text-2: #9c9c9c; --accent: #338ced;
+      --up: #eb6263; --down: #338ced; --track: #383838;
+      --good: #3cc35a; --warn: #e9a23b; --bad: #f07171; --chip: #262626;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121212; --surface: #1c1c1c; --border: #2e2e2e;
+    --text: #efefef; --text-2: #9c9c9c; --accent: #338ced;
+    --up: #eb6263; --down: #338ced; --track: #383838;
+    --good: #3cc35a; --warn: #e9a23b; --bad: #f07171; --chip: #262626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 48px; }
+  header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--text-2); max-width: 720px; }
+  .links { margin-top: 10px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; margin-top: 24px; align-items: start; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .result { position: static; order: -1; }
+  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card h2 { margin: 0 0 12px; font-size: 16px; }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .presets button {
+    font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--chip); color: var(--text);
+  }
+  .presets button:hover { border-color: var(--accent); }
+  fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+  legend { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); margin-bottom: 8px; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 12px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-2); }
+  select, input {
+    font: inherit; font-size: 14px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; width: 100%;
+  }
+  select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .result { position: sticky; top: 16px; }
+  .prob { display: flex; align-items: baseline; gap: 10px; }
+  .prob .num { font-size: 56px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .prob .lbl { color: var(--text-2); }
+  .meter { position: relative; height: 10px; border-radius: 5px; background: var(--track); margin: 14px 0 6px; }
+  .meter .fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--accent); transition: width .25s; }
+  .meter .tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+  .meter-note { font-size: 12px; color: var(--text-2); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+  .stat { background: var(--chip); border-radius: 8px; padding: 10px; }
+  .stat .k { font-size: 12px; color: var(--text-2); }
+  .stat .v { font-size: 17px; font-weight: 600; margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .drivers h3 { font-size: 14px; margin: 0 0 4px; }
+  .drivers .sub { font-size: 12px; color: var(--text-2); margin: 0 0 10px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-2); margin-bottom: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 10px; padding: 3px 0; cursor: default; }
+  .bar-row .name { font-size: 13px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { position: relative; height: 18px; }
+  .bar-track .axis { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--border); }
+  .bar { position: absolute; top: 3px; height: 12px; }
+  .bar.up { left: 50%; background: var(--up); border-radius: 0 4px 4px 0; }
+  .bar.down { right: 50%; background: var(--down); border-radius: 4px 0 0 4px; }
+  .bar-row:hover .bar { filter: brightness(1.1); }
+  .tip {
+    position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12); max-width: 240px; opacity: 0; transition: opacity .1s;
+  }
+  .about { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .about h2 { font-size: 16px; margin: 0 0 8px; }
+  .about p, .about li { color: var(--text-2); font-size: 14px; }
+  .about ul { padding-left: 18px; margin: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi .k { font-size: 12px; color: var(--text-2); }
+  footer { margin-top: 28px; font-size: 13px; color: var(--text-2); }
+  .err { color: var(--bad); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Customer churn risk demo</h1>
+    <p>Fill in a telecom customer's details to see how likely they are to leave, which factors drive that,
+       and whether a $50 retention offer is worth sending them. The model runs entirely in your browser.</p>
+    <div class="links">
+      <a href="https://github.com/cheeliamithkumar/churn-retention-ml">Source code on GitHub</a>
+      <a href="https://github.com/cheeliamithkumar/churn-retention-ml#how-the-threshold-is-picked">How the threshold is picked</a>
+      <a href="https://github.com/cheeliamithkumar/churn-retention-ml/blob/main/MODEL_CARD.md">Model card</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <form class="card" id="form" autocomplete="off">
+      <h2>Customer</h2>
+      <div class="presets" role="group" aria-label="Example customers">
+        <button type="button" data-preset="risky">New fiber customer</button>
+        <button type="button" data-preset="loyal">Long-term contract</button>
+        <button type="button" data-preset="mid">Somewhere in between</button>
+      </div>
+
+      <fieldset>
+        <legend>Account</legend>
+        <div class="fields">
+          <label>Tenure (months)<input type="number" name="tenure" min="0" max="72" step="1"></label>
+          <label>Contract<select name="Contract"><option>Month-to-month</option><option>One year</option><option>Two year</option></select></label>
+          <label>Payment method<select name="PaymentMethod"><option>Electronic check</option><option>Mailed check</option><option>Bank transfer (automatic)</option><option>Credit card (automatic)</option></select></label>
+          <label>Paperless billing<select name="PaperlessBilling"><option>Yes</option><option>No</option></select></label>
+          <label>Monthly charges ($)<input type="number" name="MonthlyCharges" min="18" max="120" step="0.05"></label>
+          <label>Total charges ($)<input type="number" name="TotalCharges" min="0" step="0.05"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Services</legend>
+        <div class="fields">
+          <label>Internet<select name="InternetService"><option>Fiber optic</option><option>DSL</option><option>No</option></select></label>
+          <label>Phone<select name="PhoneService"><option>Yes</option><option>No</option></select></label>
+          <label>Multiple lines<select name="MultipleLines"><option>No</option><option>Yes</option><option>No phone service</option></select></label>
+          <label>Online security<select name="OnlineSecurity" data-internet><option>No</option><option>Yes</option><option>No internet service</option></select></label>
+          <label>Online backup<select name="OnlineBackup" data-internet><option>No</option><option>Yes</option><option>No internet service</option></select></label>
+          <label>Device protection<select name="DeviceProtection" data-internet><option>No</option><option>Yes</option><option>No internet service</option></select></label>
+          <label>Tech support<select name="TechSupport" data-internet><option>No</option><option>Yes</option><option>No internet service</option></select></label>
+          <label>Streaming TV<select name="StreamingTV" data-internet><option>No</option><option>Yes</option><option>No internet service</option></select></label>
+          <label>Streaming movies<select name="StreamingMovies" data-internet><option>No</option><option>Yes</option><option>No internet service</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Demographics</legend>
+        <div class="fields">
+          <label>Gender<select name="gender"><option>Female</option><option>Male</option></select></label>
+          <label>Senior citizen<select name="SeniorCitizen"><option value="0">No</option><option value="1">Yes</option></select></label>
+          <label>Partner<select name="Partner"><option>No</option><option>Yes</option></select></label>
+          <label>Dependents<select name="Dependents"><option>No</option><option>Yes</option></select></label>
+        </div>
+      </fieldset>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+
+    <section class="card result" aria-live="polite">
+      <h2>Prediction</h2>
+      <div class="prob"><span class="num" id="prob">–</span><span class="lbl">chance of churning</span></div>
+      <div class="meter" aria-hidden="true"><div class="fill" id="fill"></div><div class="tick" id="tick"></div></div>
+      <div class="meter-note" id="meterNote"></div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">Risk level</div><div class="v" id="tier">–</div></div>
+        <div class="stat"><div class="k">Send offer?</div><div class="v" id="offer">–</div></div>
+        <div class="stat"><div class="k">Expected value</div><div class="v" id="value">–</div></div>
+      </div>
+
+      <div class="drivers">
+        <h3>What's driving this prediction</h3>
+        <p class="sub">Compared with an average customer. Hover a bar for details.</p>
+        <div class="legend"><span><i style="background:var(--up)"></i>raises risk</span><span><i style="background:var(--down)"></i>lowers risk</span></div>
+        <div id="bars"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="about">
+    <div class="card">
+      <h2>Results on held-out customers</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="v">$52.2k</div><div class="k">profit with model targeting</div></div>
+        <div class="kpi"><div class="v">$27.5k</div><div class="k">profit offering everyone</div></div>
+        <div class="kpi"><div class="v">0.845</div><div class="k">ROC AUC</div></div>
+        <div class="kpi"><div class="v">50%</div><div class="k">of churners in top 20% risk</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>How it works</h2>
+      <ul>
+        <li>Calibrated logistic regression trained on 7,043 customers (IBM Telco dataset).</li>
+        <li>It beat LightGBM and random forest in 5-fold cross-validation.</li>
+        <li>An offer is sent when expected profit is positive overall, which happens above a 22% churn probability.</li>
+        <li>The same model is also served as a FastAPI service in the repo.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Assumptions</h2>
+      <p>Each offer costs $50. A churner who gets the offer stays with 30% probability. A saved customer
+         is worth 12 months of their bill. These are set in <code>config.yaml</code>.</p>
+    </div>
+  </div>
+
+  <footer>Built by Amith Kumar · <a href="https://github.com/cheeliamithkumar/churn-retention-ml">github.com/cheeliamithkumar/churn-retention-ml</a></footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script type="module">
+import { buildFeatures, predict, explain, decide } from "./scorer.js";
+
+const PRESETS = {
+  risky: { tenure: 2, Contract: "Month-to-month", PaymentMethod: "Electronic check", PaperlessBilling: "Yes",
+    MonthlyCharges: 95.5, TotalCharges: 190.1, InternetService: "Fiber optic", PhoneService: "Yes", MultipleLines: "No",
+    OnlineSecurity: "No", OnlineBackup: "No", DeviceProtection: "No", TechSupport: "No", StreamingTV: "Yes",
+    StreamingMovies: "Yes", gender: "Female", SeniorCitizen: "0", Partner: "No", Dependents: "No" },
+  loyal: { tenure: 64, Contract: "Two year", PaymentMethod: "Credit card (automatic)", PaperlessBilling: "No",
+    MonthlyCharges: 65.0, TotalCharges: 4150.0, InternetService: "DSL", PhoneService: "Yes", MultipleLines: "Yes",
+    OnlineSecurity: "Yes", OnlineBackup: "Yes", DeviceProtection: "No", TechSupport: "Yes", StreamingTV: "No",
+    StreamingMovies: "No", gender: "Male", SeniorCitizen: "0", Partner: "Yes", Dependents: "Yes" },
+  mid: { tenure: 18, Contract: "One year", PaymentMethod: "Mailed check", PaperlessBilling: "Yes",
+    MonthlyCharges: 79.0, TotalCharges: 1420.0, InternetService: "Fiber optic", PhoneService: "Yes", MultipleLines: "No",
+    OnlineSecurity: "No", OnlineBackup: "Yes", DeviceProtection: "No", TechSupport: "No", StreamingTV: "No",
+    StreamingMovies: "Yes", gender: "Female", SeniorCitizen: "1", Partner: "Yes", Dependents: "No" },
+};
+
+const LABELS = {
+  tenure: "Tenure", MonthlyCharges: "Monthly charges", TotalCharges: "Total charges", SeniorCitizen: "Senior citizen",
+  Partner: "Partner", Dependents: "Dependents", PhoneService: "Phone service", PaperlessBilling: "Paperless billing",
+  n_addon_services: "Number of add-ons", avg_monthly_spend: "Avg. monthly spend", charge_drift: "Bill vs. usual spend",
+  is_new_customer: "New customer (≤ 6 mo)", auto_payment: "Automatic payment", has_fiber_no_support: "Fiber without support",
+  gender: "Gender", MultipleLines: "Multiple lines", InternetService: "Internet", OnlineSecurity: "Online security",
+  OnlineBackup: "Online backup", DeviceProtection: "Device protection", TechSupport: "Tech support",
+  StreamingTV: "Streaming TV", StreamingMovies: "Streaming movies", Contract: "Contract", PaymentMethod: "Payment method",
+};
+const fmtVal = (k, f) => {
+  const v = f[k];
+  if (["MonthlyCharges", "TotalCharges", "avg_monthly_spend", "charge_drift"].includes(k)) return `$${Number(v).toFixed(2)}`;
+  if (k === "tenure") return `${v} months`;
+  if (["SeniorCitizen", "is_new_customer", "auto_payment", "has_fiber_no_support"].includes(k)) return v ? "Yes" : "No";
+  return String(v);
+};
+
+const form = document.getElementById("form");
+const $ = (id) => document.getElementById(id);
+const tip = $("tip");
+let model;
+
+function readForm() {
+  const c = Object.fromEntries(new FormData(form).entries());
+  c.customerID = "demo";
+  return c;
+}
+
+function fill(preset) {
+  for (const [k, v] of Object.entries(preset)) form.elements[k].value = v;
+  syncDependent();
+  render();
+}
+
+// Keep the form consistent with how the data is coded (e.g. no internet -> add-ons are "No internet service").
+function syncDependent() {
+  const noNet = form.elements.InternetService.value === "No";
+  form.querySelectorAll("[data-internet]").forEach((s) => {
+    s.disabled = noNet;
+    if (noNet) s.value = "No internet service";
+    else if (s.value === "No internet service") s.value = "No";
+  });
+  const noPhone = form.elements.PhoneService.value === "No";
+  form.elements.MultipleLines.disabled = noPhone;
+  if (noPhone) form.elements.MultipleLines.value = "No phone service";
+  else if (form.elements.MultipleLines.value === "No phone service") form.elements.MultipleLines.value = "No";
+}
+
+function render() {
+  const c = readForm();
+  form.querySelectorAll("select:disabled").forEach((s) => (c[s.name] = s.value));
+  const tenure = Number(c.tenure), mc = Number(c.MonthlyCharges), tc = Number(c.TotalCharges);
+  if (!(tenure >= 0) || !(mc > 0) || !(tc >= 0) || c.tenure === "" || c.MonthlyCharges === "" || c.TotalCharges === "") {
+    $("err").textContent = "Enter tenure, monthly charges and total charges as non-negative numbers.";
+    return;
+  }
+  $("err").textContent = "";
+
+  const p = predict(model, c);
+  const d = decide(model, p, mc);
+  $("prob").textContent = `${Math.round(p * 100)}%`;
+  $("fill").style.width = `${(p * 100).toFixed(1)}%`;
+  $("tick").style.left = `calc(${model.threshold * 100}% - 1px)`;
+  $("meterNote").textContent = `Black mark = ${Math.round(model.threshold * 100)}% targeting threshold`;
+
+  const tiers = { low: ["Low", "--good"], medium: ["Medium", "--warn"], high: ["High", "--bad"] };
+  const [tName, tVar] = tiers[d.tier];
+  $("tier").innerHTML = `<span class="dot" style="background:var(${tVar})"></span>${tName}`;
+  $("offer").innerHTML = d.target ? "✓ Yes" : "✕ No";
+  $("value").textContent = `${d.value >= 0 ? "+" : "−"}$${Math.abs(d.value).toFixed(0)}`;
+
+  const f = buildFeatures(c);
+
+  const contrib = Object.entries(explain(model, c)).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 7);
+  const maxAbs = Math.max(...contrib.map(([, v]) => Math.abs(v)), 0.1);
+  $("bars").innerHTML = contrib.map(([k, v]) => {
+    const w = (Math.abs(v) / maxAbs) * 50;
+    return `<div class="bar-row" data-k="${k}" data-v="${v}" data-val="${fmtVal(k, f)}">
+      <div class="name">${LABELS[k] ?? k}</div>
+      <div class="bar-track"><div class="axis"></div><div class="bar ${v >= 0 ? "up" : "down"}" style="width:${w}%"></div></div>
+    </div>`;
+  }).join("");
+}
+
+document.getElementById("bars").addEventListener("mousemove", (e) => {
+  const row = e.target.closest(".bar-row");
+  if (!row) { tip.style.opacity = 0; return; }
+  const v = Number(row.dataset.v);
+  tip.innerHTML = `<strong>${LABELS[row.dataset.k] ?? row.dataset.k}: ${row.dataset.val}</strong><br>
+    ${v >= 0 ? "Raises" : "Lowers"} the churn log-odds by ${Math.abs(v).toFixed(2)}`;
+  tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 14, window.innerWidth - 250);
+  tip.style.left = `${x}px`;
+  tip.style.top = `${e.clientY + 14}px`;
+});
+document.getElementById("bars").addEventListener("mouseleave", () => (tip.style.opacity = 0));
+
+form.addEventListener("input", (e) => {
+  if (["InternetService", "PhoneService"].includes(e.target.name)) syncDependent();
+  // Keep total charges plausible when tenure or monthly charges change.
+  if (["tenure", "MonthlyCharges"].includes(e.target.name)) {
+    form.elements.TotalCharges.value = (Number(form.elements.tenure.value) * Number(form.elements.MonthlyCharges.value)).toFixed(2);
+  }
+  render();
+});
+document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => fill(PRESETS[b.dataset.preset])));
+
+try {
+  model = await (await fetch("./model.json")).json();
+  fill(PRESETS.risky);
+} catch (err) {
+  $("err").textContent = "Could not load the model file.";
+}
+</script>
+</body>
+</html>

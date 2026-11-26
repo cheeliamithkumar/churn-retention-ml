@@ -6,6 +6,8 @@ Predicting which telecom customers are about to churn, and deciding who should a
 retention offer based on expected profit instead of a default 0.5 cutoff. The model is served
 through a small FastAPI service that returns a churn probability and the main reasons behind it.
 
+**Live demo:** https://cheeliamithkumar.github.io/churn-retention-ml/ (runs in the browser, no server)
+
 Dataset: [IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d) (7,043 customers, about 26.5% churned).
 
 ## Results
@@ -128,6 +130,13 @@ docker run -p 8000:8000 churn-retention-api
 
 To score a CSV: `make score IN=customers.csv OUT=scored.csv`
 
+### Demo page
+
+`docs/` is a static page hosted on GitHub Pages. Since the final model is linear,
+`make web` exports its weights to `docs/model.json` and `docs/scorer.js` reproduces the
+prediction in JavaScript (a test checks the exported weights match the Python model).
+To preview locally: `python -m http.server -d docs`.
+
 ## Layout
 
 ```
@@ -141,7 +150,9 @@ src/churn/
   train.py           training script
   predict.py         batch scoring
   api.py             FastAPI app
+  export_web.py      exports the model for the demo page
   plots.py           figures
+docs/                demo page (GitHub Pages)
 tests/
 reports/             metrics.json, lift_table.csv, figures
 MODEL_CARD.md        intended use and limitations

@@ -1,7 +1,7 @@
 PY ?= python3
 export PYTHONPATH := src
 
-.PHONY: install data train test lint serve docker score all
+.PHONY: install data train test lint serve docker score web all
 
 install:            ## install pinned dependencies
 	$(PY) -m pip install -r requirements-dev.txt
@@ -23,6 +23,9 @@ serve:              ## real-time API on http://localhost:8000/docs
 
 score:              ## batch-score a CSV:  make score IN=new.csv OUT=scored.csv
 	$(PY) -m churn.predict $(IN) $(OUT)
+
+web:                ## export the model for the browser demo in docs/
+	$(PY) -m churn.export_web
 
 docker:
 	docker build -t churn-retention-api .
