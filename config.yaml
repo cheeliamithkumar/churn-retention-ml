@@ -1,0 +1,21 @@
+# Central configuration: every number the pipeline depends on lives here.
+seed: 42
+
+data:
+  url: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+  raw_path: data/raw/telco_churn.csv
+  test_size: 0.2
+
+cv:
+  n_splits: 5
+
+# Business assumptions for the retention campaign. These drive threshold
+# selection, so change them to match your own economics.
+economics:
+  offer_cost: 50.0          # cost of a retention offer per targeted customer ($)
+  offer_success_rate: 0.30  # P(customer stays | churner, targeted)
+  clv_months: 12            # months of revenue a saved customer is worth
+
+output:
+  model_path: models/churn_model.joblib
+  reports_dir: reports

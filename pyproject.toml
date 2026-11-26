@@ -1,0 +1,17 @@
+[project]
+name = "churn-retention"
+version = "0.1.0"
+description = "Profit-optimised customer churn prediction with a real-time scoring API"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
