@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  train-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: make lint
+      - name: Train model (full pipeline, ~15s)
+        run: make train
+      - name: Unit + API tests
+        run: make test
+      - name: Build API image
+        run: docker build -t churn-retention-api .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/
